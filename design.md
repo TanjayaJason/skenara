@@ -1,6 +1,6 @@
 # Rencana desain frontend
 
-Dokumen ini adalah draf kerja untuk pembaruan tampilan. Nama produk sudah dipilih: Skenara. Arah visual yang lebih luas masih menunggu keputusan pemilik proyek.
+Dokumen ini mencatat arah tampilan Skenara yang dipilih pemilik proyek: Studio Riset, dengan antarmuka berbahasa Inggris.
 
 ## Kondisi sekarang
 
@@ -10,7 +10,15 @@ Frontend Vue memiliki enam halaman: beranda, persiapan proyek, konfigurasi simul
 
 Pengguna harus dapat mengikuti satu proyek dari unggah dokumen sampai membaca report dan bertanya kepada agent tanpa kehilangan konteks. Setiap tahap perlu menunjukkan status, hasil yang sudah tersedia, tindakan berikutnya, dan kesalahan yang bisa ditindaklanjuti.
 
-Nama dan tautan utama sekarang mengarah ke Skenara. Pembaruan tata letak dan sistem visual menyusul setelah arah desain dipilih. Perubahan identitas tidak menghapus informasi lisensi dan asal kode.
+Nama dan tautan utama sekarang mengarah ke Skenara. Perubahan identitas tidak menghapus informasi lisensi dan asal kode.
+
+## Sistem visual
+
+- Kanvas krem hangat (`#f6f3ed`), panel putih hangat (`#fffdf9`), teks arang (`#24251f`), dan garis pemisah lembut (`#e5ded3`).
+- Oranye tua (`#9f3c24`) dipakai untuk tindakan utama dan status aktif. Oranye muda (`#f6e6dc`) dipakai untuk penekanan yang tidak mengganggu isi report.
+- Judul berkarakter editorial memakai Georgia. Kontrol dan paragraf memakai font antarmuka yang sudah ada; angka dan ID tetap memakai JetBrains Mono.
+- Beranda memberi ruang untuk membaca tujuan produk dan memulai proyek. Halaman kerja mempertahankan pilihan Graph, Split, dan Workbench. Report mengutamakan keterbacaan teks.
+- Pada layar sempit, panel kerja ditumpuk. Fokus keyboard tetap terlihat, dan animasi dihentikan saat pengguna memilih reduced motion.
 
 ## Arah kerja
 
@@ -24,11 +32,9 @@ Nama dan tautan utama sekarang mengarah ke Skenara. Pembaruan tata letak dan sis
 
 - Apakah nama MiroFish perlu disebut di halaman produk, selain pada dokumentasi kredit.
 - Pengguna utama: pemakaian pribadi, tim internal, atau publik.
-- Gaya visual yang diinginkan dan contoh produk yang disukai.
 - Apakah pengalaman utama tetap berupa lima langkah berurutan atau perlu akses langsung ke proyek lama.
-- Bahasa antarmuka: Indonesia, Inggris, atau pilihan keduanya.
 - Platform yang paling sering dipakai: desktop saja atau juga ponsel.
 
 ## Batas tahap desain
 
-Dokumen ini memandu perubahan frontend berikutnya. Alur backend, model simulasi, dan format data tidak berubah hanya karena tampilan diganti. Keputusan di atas perlu dijawab sebelum memilih warna dan susunan akhir halaman.
+Dokumen ini memandu perubahan frontend berikutnya. Alur backend, model simulasi, dan format data tidak berubah hanya karena tampilan diganti. Keputusan yang tersisa memandu prioritas penyesuaian alur dan perangkat.
