@@ -471,8 +471,9 @@ class ParallelIPCHandler:
                     for interview in twitter_interviews:
                         agent_id = interview.get("agent_id")
                         result = self._get_interview_result(agent_id, "twitter")
-                        result["platform"] = "twitter"
-                        results[f"twitter_{agent_id}"] = result
+                        if result.get("response"):
+                            result["platform"] = "twitter"
+                            results[f"twitter_{agent_id}"] = result
             except Exception as e:
                 print(f"  Twitter batch Interview failed: {e}")
         
@@ -498,8 +499,9 @@ class ParallelIPCHandler:
                     for interview in reddit_interviews:
                         agent_id = interview.get("agent_id")
                         result = self._get_interview_result(agent_id, "reddit")
-                        result["platform"] = "reddit"
-                        results[f"reddit_{agent_id}"] = result
+                        if result.get("response"):
+                            result["platform"] = "reddit"
+                            results[f"reddit_{agent_id}"] = result
             except Exception as e:
                 print(f"  Reddit batch Interview failed: {e}")
         

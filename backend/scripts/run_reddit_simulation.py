@@ -282,14 +282,19 @@ class IPCHandler:
             results = {}
             for agent_id in agent_prompts.keys():
                 result = self._get_interview_result(agent_id)
-                results[agent_id] = result
+                if result.get("response"):
+                    result["platform"] = "reddit"
+                    results[f"reddit_{agent_id}"] = result
             
-            self.send_response(command_id, "completed", result={
-                "interviews_count": len(results),
-                "results": results
-            })
-            print(f"  Batch Interview completed: {len(results)} Agents")
-            return True
+            if results:
+                self.send_response(command_id, "completed", result={
+                    "interviews_count": len(results),
+                    "results": results
+                })
+                print(f"  Batch Interview completed: {len(results)} Agents")
+                return True
+            self.send_response(command_id, "failed", error="No interview responses found")
+            return False
             
         except Exception as e:
             error_msg = str(e)

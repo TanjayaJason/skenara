@@ -1870,7 +1870,8 @@ const renderMarkdown = (content) => {
   if (!content) return ''
   
   // Remove leading level-2 headings (## xxx), since section title is already shown in parent
-  let processedContent = content.replace(/^##\s+.+\n+/, '')
+  let processedContent = content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  processedContent = processedContent.replace(/^##\s+.+\n+/, '')
 
   // Process code blocks
   let html = processedContent.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre class="code-block"><code>$2</code></pre>')

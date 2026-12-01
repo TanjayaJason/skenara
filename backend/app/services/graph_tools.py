@@ -1196,6 +1196,10 @@ Return the sub-questions as a JSON list."""
                 twitter_response = self._clean_tool_call_response(twitter_response)
                 reddit_response = self._clean_tool_call_response(reddit_response)
 
+                if not twitter_response and not reddit_response:
+                    logger.warning(f"No interview response for Agent {agent_idx}")
+                    continue
+
                 twitter_text = twitter_response if twitter_response else "(No response from this platform)"
                 reddit_text = reddit_response if reddit_response else "(No response from this platform)"
                 response_text = f"[Twitter Platform Response]\n{twitter_text}\n\n[Reddit Platform Response]\n{reddit_text}"
@@ -1209,7 +1213,7 @@ Return the sub-questions as a JSON list."""
                 clean_text = re.sub(r'Question\d+[：:]\s*', '', clean_text)
                 clean_text = re.sub(r'【[^】]+】', '', clean_text)
 
-                sentences = re.split(r'[。！？]', clean_text)
+                sentences = re.split(r'(?<=[.!?。！？])\s+|(?<=[。！？])', clean_text)
                 meaningful = [
                     s.strip() for s in sentences
                     if 20 <= len(s.strip()) <= 150
@@ -1217,7 +1221,7 @@ Return the sub-questions as a JSON list."""
                     and not s.strip().startswith(('{', 'Question'))
                 ]
                 meaningful.sort(key=len, reverse=True)
-                key_quotes = [s + "。" for s in meaningful[:3]]
+                key_quotes = meaningful[:3]
 
                 if not key_quotes:
                     paired = re.findall(r'\u201c([^\u201c\u201d]{15,100})\u201d', clean_text)
