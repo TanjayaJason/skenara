@@ -2,10 +2,10 @@
   <div class="home-container">
     <!-- Top Navigation Bar -->
     <nav class="navbar" :style="s.navbar">
-      <div class="nav-brand" :style="s.navBrand">MIROFISH OFFLINE</div>
+      <div class="nav-brand" :style="s.navBrand">SKENARA</div>
       <div class="nav-links" :style="s.navLinks">
-        <a href="https://github.com/nikmcfly/MiroFish-Offline" target="_blank" class="github-link" :style="s.githubLink">
-          Visit our Github <span>↗</span>
+        <a href="https://github.com/TanjayaJason/skenara" target="_blank" rel="noopener noreferrer" class="github-link" :style="s.githubLink">
+          GitHub project <span>↗</span>
         </a>
       </div>
     </nav>
@@ -16,20 +16,20 @@
         <div class="hero-left" :style="s.heroLeft">
           <div class="tag-row" :style="s.tagRow">
             <span class="orange-tag" :style="s.orangeTag">Offline Multi-Agent Simulation Engine</span>
-            <span class="version-text" :style="s.versionText">/ v0.1-preview</span>
+            <span class="version-text" :style="s.versionText">/ local preview</span>
           </div>
 
           <h1 class="main-title" :style="s.mainTitle">
-            Upload Any Document<br>
-            <span class="gradient-text" :style="s.gradientText">Predict What Happens Next</span>
+            Start with a document<br>
+            <span class="gradient-text" :style="s.gradientText">Explore possible reactions</span>
           </h1>
 
           <div class="hero-desc" :style="s.heroDesc">
             <p :style="s.heroDescP">
-              From a single document, <span :style="s.highlightBold">MiroFish Offline</span> extracts reality seeds and builds a parallel world of <span :style="s.highlightOrange">autonomous AI agents</span> — running entirely on your machine. Inject variables, observe emergent behavior, and find <span :style="s.highlightCode">"local optima"</span> in complex social dynamics.
+              From a single document, <span :style="s.highlightBold">Skenara</span> builds a parallel world of <span :style="s.highlightOrange">autonomous AI agents</span> on your machine. Explore how they react, interact, and change their views over time.
             </p>
             <p class="slogan-text" :style="s.sloganText">
-              Your data never leaves your machine. The future is simulated locally<span :style="s.blinkingCursor">_</span>
+              Run the simulation on your machine<span :style="s.blinkingCursor">_</span>
             </p>
           </div>
 
@@ -38,7 +38,11 @@
 
         <div class="hero-right" :style="s.heroRight">
           <div class="logo-container" :style="s.logoContainer">
-            <img src="../assets/logo/MiroFish_logo_left.jpeg" alt="MiroFish Logo" :style="s.heroLogo" />
+            <div :style="s.heroBrand">
+              <img src="/skenara-mark.svg" alt="Skenara mark" :style="s.heroLogo" />
+              <div :style="s.heroBrandName">SKENARA</div>
+              <div :style="s.heroBrandCaption">Ideas in motion</div>
+            </div>
           </div>
           <button :style="s.scrollDownBtn" @click="scrollToBottom">↓</button>
         </div>
@@ -54,7 +58,7 @@
 
           <h2 class="section-title" :style="s.sectionTitle">Ready</h2>
           <p class="section-desc" :style="s.sectionDesc">
-            Local prediction engine on standby. Upload unstructured data to initialize a simulation.
+            Upload source material to set up a simulation.
           </p>
 
           <div class="metrics-row" :style="s.metricsRow">
@@ -64,7 +68,7 @@
             </div>
             <div class="metric-card" :style="s.metricCard">
               <div class="metric-value" :style="s.metricValue">Private</div>
-              <div class="metric-label" :style="s.metricLabel">100% offline, no cloud</div>
+              <div class="metric-label" :style="s.metricLabel">Local by default</div>
             </div>
           </div>
 
@@ -173,8 +177,11 @@ const s = reactive({
   blinkingCursor: { color: '#FF4500', fontWeight: '700' },
   decorationSquare: { width: '16px', height: '16px', background: '#FF4500' },
   heroRight: { flex: '0.8', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-end' },
-  logoContainer: { width: '100%', display: 'flex', justifyContent: 'flex-end', paddingRight: '40px' },
-  heroLogo: { maxWidth: '500px', width: '100%' },
+  logoContainer: { width: '100%', display: 'flex', justifyContent: 'center', paddingRight: '40px' },
+  heroBrand: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '32px' },
+  heroLogo: { width: '168px', height: '168px' },
+  heroBrandName: { fontFamily: mono, fontSize: '2rem', fontWeight: '800', letterSpacing: '0.18em' },
+  heroBrandCaption: { fontFamily: mono, fontSize: '0.8rem', letterSpacing: '0.12em', color: '#777' },
   scrollDownBtn: { width: '40px', height: '40px', border: '1px solid #E5E5E5', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#FF4500', fontSize: '1.2rem' },
   dashboardSection: { display: 'flex', gap: '60px', borderTop: '1px solid #E5E5E5', paddingTop: '60px', alignItems: 'flex-start' },
   leftPanel: { flex: '0.8', display: 'flex', flexDirection: 'column' },

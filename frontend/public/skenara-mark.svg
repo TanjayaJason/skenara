@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Skenara mark">
+  <rect width="128" height="128" rx="28" fill="#101010"/>
+  <path d="M35 85C46 79 52 69 57 57c5-13 13-22 35-26" fill="none" stroke="#ff5a29" stroke-width="10" stroke-linecap="round"/>
+  <path d="M37 43c15 0 27 11 27 26 0 14 11 25 27 25" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="34" cy="85" r="7" fill="#ff5a29"/>
+  <circle cx="93" cy="31" r="7" fill="#ff5a29"/>
+  <circle cx="37" cy="43" r="7" fill="#fff"/>
+  <circle cx="92" cy="94" r="7" fill="#fff"/>
+</svg>

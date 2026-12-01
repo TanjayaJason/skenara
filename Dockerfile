@@ -1,8 +1,8 @@
-FROM python:3.11
+FROM node:22-bookworm-slim
 
-# 安装 Node.js （满足 >=18）及必要工具
+# Bookworm provides Python 3.11 for the backend.
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends nodejs npm \
+  && apt-get install -y --no-install-recommends python3 python3-venv \
   && rm -rf /var/lib/apt/lists/*
 
 # 从 uv 官方镜像复制 uv
